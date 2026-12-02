@@ -119,7 +119,9 @@ const FIRST5 = /^\s*\**\s*먼저 읽을 다섯 줄/;
 function faceBody(face) {
   if (!face) return '';
   // 면 끝의 가름줄(---)은 원고의 면 구분일 뿐이다 — 면은 어차피 새 쪽에서 시작한다.
-  const blocks = face.blocks.slice();
+  // 「근거 — 정본 §…」 인용 줄은 만드는 사람용이다 — 인쇄하지 않는다.
+  const isSource = (x) => x.type === 'quote' && x.blocks[0] && x.blocks[0].type === 'p' && /^\*\*근거\*\*/.test(x.blocks[0].text);
+  const blocks = face.blocks.filter((x) => !isSource(x));
   while (blocks.length && blocks[blocks.length - 1].type === 'hr') blocks.pop();
   const [b0, ...rest] = blocks;
   const p0 = b0 && b0.type === 'quote' && b0.blocks[0];
@@ -140,7 +142,7 @@ function coverFace(p) {
     <div class="covBody">${renderBlocks((p.faces[0] || {}).blocks || [])}</div>
     <div class="covHow"><b>받자마자 이렇게 하세요</b>
       <div>① <b>펴지 말고</b> 가운데 접힌 선을 확인합니다. <b>이 면이 위로</b>, 접힌 선이 왼쪽에 오는 것이 맞습니다.</div>
-      <div>② 혼자 책처럼 펼쳐 <b>안쪽 여섯 쪽</b>(2·3·4면)을 12~15분 동안 읽습니다.</div>
+      <div>② 혼자 책처럼 펼쳐 <b>안쪽 여섯 쪽</b>(2·3·4면)을 15~20분 동안 읽습니다.</div>
       <div>③ 다시 접어 <b>이 면만 보이게</b> 자기 앞에 둡니다. 뒤표지는 빈 면입니다.</div>
       <div class="covWarn">1라운드 시작 전에 이 면의 내용만 자기 말로 소개합니다.
         안쪽은 끝까지 아무에게도 보여 주지 않습니다.</div></div>`, 'cover');

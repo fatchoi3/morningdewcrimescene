@@ -96,9 +96,9 @@ export function genRulebook(parsed, data = {}) {
   let body = page(
     `<h1>${inline(title)}</h1>${renderBlocks(lead)}${toc}
      <div class="warn"><b>인쇄</b> — A4 세로 · <b>단면</b>이면 됩니다. 이 책자는 한 권만 있으면 되고,
-       판 옆에 펴 두었다가 규칙이 헷갈릴 때 찾습니다. 1라운드에 필요한 것만 추린
+       준비하는 사람이 읽은 뒤 덮어 둡니다 — 판 중 규칙은 기본 규칙 시트에서 찾습니다. 1라운드에 필요한 것만 추린
        <b>「기본 규칙 시트」</b>는 진행물에 따로 있습니다 — 그쪽을 사람 수만큼 뽑으세요.</div>`,
-    { stage: '준비할 때 한 번 · 판 옆에 둡니다', foot: '야간조 · 룰북' },
+    { stage: '준비할 때 한 번 읽고 덮습니다', foot: '야간조 · 룰북' },
   );
   for (const s of secs) {
     body += pagesOf(s.title, s.blocks, { foot: '야간조 · 룰북' });
@@ -210,7 +210,7 @@ function coverPage(part, parts, body) {
      <table class="mdtable">
        <tr><th style="width:24%">이 안에 있는 것</th><th style="width:11%">쪽</th><th style="width:17%">인쇄</th><th>부수</th></tr>
        ${has(IS_START) ? `<tr><td><b>시작 시트</b> — 사건 브리핑</td>${rangeCell(body, 'sec-start')}<td>A4 세로 · 단면</td>`
-         + '<td>한 벌. 한 사람이 한 절씩 소리 내어 돌려 읽습니다</td></tr>' : ''}
+         + '<td>한 벌. 소개한 순서대로 한 사람이 한 절씩 소리 내어 읽습니다</td></tr>' : ''}
        ${has(IS_EVENT) ? `<tr><td><b>${evLabel}</b></td>${rangeCell(body, 'sec-event')}<td>A4 세로 · 단면</td>`
          + '<td>한 벌. <b>오려서 글이 안으로 오게 접습니다</b> — 접으면 바깥이 백지라, 라운드 트랙 ①②③④ 자리에 그대로 얹어 두면 아무것도 안 보입니다</td></tr>' : ''}
        ${has(IS_EVENT) ? `<tr><td><b>라운드 트랙</b></td>${rangeCell(body, 'sec-track')}<td>A4 세로 · 단면</td>`
