@@ -184,7 +184,7 @@ export function parseBlocks(md) {
         }
         break;
       }
-      out.push({ type: 'list', ordered, items });
+      out.push({ type: 'list', ordered, items, start: ordered ? parseInt(line.trim(), 10) : 1 });
       continue;
     }
 
@@ -230,7 +230,7 @@ export function renderBlocks(blocks, opt = {}) {
         html += `<li>${inline(it.text)}</li>`;
       }
       if (open) html += `</${tag}>`;
-      out += `<${tag} class="mdlist">${html}</${tag}>`;
+      out += `<${tag} class="mdlist"${b.ordered && b.start > 1 ? ` start="${b.start}"` : ''}>${html}</${tag}>`;
     } else if (b.type === 'table') {
       const bare = b.head.every((c) => !c);   // `| | |` 꼴 — 머리 없는 두 칸 표
       let html = '<table class="mdtable">';

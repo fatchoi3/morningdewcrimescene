@@ -246,6 +246,7 @@ body { padding: 0; }
 .half.two h1, .half.two .faceWarn { column-span: all; }
 .half.two h2, .half.two h3, .half.two h4 { break-after: avoid; }
 .half.two .mdtable, .half.two .mdq { break-inside: avoid; }
+.half .mdtable.tcont { margin-top: calc(-1.2mm * var(--fit)); }
 /* 안쪽 첫 면 맨 위 — 먼저 읽을 다섯 줄 */
 .first5 { border: 0.7mm solid #14120f; border-radius: 1.5mm; background: #fffdf4;
           padding: calc(1.1mm * var(--fit)) 2.2mm calc(0.8mm * var(--fit));
@@ -284,6 +285,23 @@ const FIT = `<script>
   var FLOOR = 0.9, MIN = 0.7, MAX = 1.15, cache = {};
   function over(el) { return el.scrollHeight - el.clientHeight > 1; }
   function body(el) { return el.querySelector(".hbody"); }
+  /* 반쪽 면보다 긴 표는 통째로는 어디에도 못 들어가 뒤 글이 모두 잘린다(2026-12-02 서장현 3면).
+     머리줄을 붙인 세 줄짜리 표 여러 개로 나눠 줄 단위로 넘긴다. */
+  function split(n) {
+    if (n.tagName !== "TABLE") return [n];
+    var rows = [].slice.call(n.querySelectorAll("tr"));
+    var head = rows[0] && rows[0].querySelector("th") ? rows.shift() : null;
+    if (rows.length <= 3) return [n];
+    var out = [];
+    for (var r = 0; r < rows.length; r += 3) {
+      var t = n.cloneNode(false);
+      if (r > 0) t.classList.add("tcont");
+      if (head) t.appendChild(head.cloneNode(true));
+      rows.slice(r, r + 3).forEach(function (x) { t.appendChild(x); });
+      out.push(t);
+    }
+    return out;
+  }
   function chainOf(id) {
     if (cache[id]) return cache[id];
     var hs = [].slice.call(document.querySelectorAll('.half.inner[data-chain="' + id + '"]'));
@@ -291,8 +309,10 @@ const FIT = `<script>
     var items = [];
     hs.forEach(function (h) {
       if (!h.hasAttribute("data-face")) return;
-      var label = h.getAttribute("data-face"), kids = [].slice.call(body(h).children);
-      kids.forEach(function (n, k) { items.push({ node: n, label: label, start: k === 0 }); });
+      var label = h.getAttribute("data-face"), kids = [].slice.call(body(h).children), first = true;
+      kids.forEach(function (n) {
+        split(n).forEach(function (m) { items.push({ node: m, label: label, start: first }); first = false; });
+      });
     });
     return (cache[id] = { halves: hs, items: items });
   }
