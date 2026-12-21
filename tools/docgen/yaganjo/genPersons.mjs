@@ -10,7 +10,7 @@
 //   뒷면에는 «인쇄 데이터의 오른쪽 칸» 이 찍히고, 오른쪽 반의 뒷면에는 «왼쪽 칸» 이 찍힌다.
 //   쪽 배치는 personSheets() 머리 주석에 있다. 이 자리가 이 파일에서 가장 틀리기 쉽다.
 //
-//   ── 형사(재해조사관) ─────────────────────────────────────────────────────
+//   ── 재해조사관 ─────────────────────────────────────────────────────
 //   숨길 넷째 면이 없어 A4 한 장이다. 바깥은 겉면과 빈 면, 안쪽 두 면이 본인만 보는 면이다.
 //
 //   ── 파일명 ────────────────────────────────────────────────────────────────
@@ -66,21 +66,21 @@ function persons(md) {
   return out;
 }
 
-// 형사 시트는 진행물.md 안에 있다(`# 3. 형사 시트 — 재해조사관`). 면이 셋이라
-// 넷째 면은 백지로 둔다 — 형사는 숨길 시나리오가 없다.
+// 재해조사관 시트는 진행물.md 안에 있다(`# 3. 재해조사관 시트`). 면이 셋이라
+// 넷째 면은 백지로 둔다 — 재해조사관은 숨길 시나리오가 없다.
 function detective(progressMd) {
   if (!progressMd) return null;
   const { parts } = splitH(parseBlocks(dropNotes(progressMd)), 1);
-  const sec = parts.find((p) => /형사\s*시트/.test(p.title));
+  const sec = parts.find((p) => /재해조사관\s*시트/.test(p.title));
   if (!sec) return null;
   const { lead, parts: faces } = splitH(sec.blocks, 2);
   const cover = faces.find((f) => /겉/.test(f.title));
   const inner = faces.filter((f) => /안쪽/.test(f.title));
   if (!cover || inner.length < 1) return null;
-  const nameLine = (cover.blocks.find((b) => b.type === 'h') || {}).text || '형사';
+  const nameLine = (cover.blocks.find((b) => b.type === 'h') || {}).text || '재해조사관';
   const bits = String(nameLine).split(/\s*·\s*/);
   return {
-    name: bits[0].replace(/\s*\(\d+\)\s*/, '').trim() || '형사',
+    name: bits[0].replace(/\s*\(\d+\)\s*/, '').trim() || '재해조사관',
     sub: bits.slice(1).join(' · '),
     lead,
     cover,
@@ -174,13 +174,13 @@ function detectiveSheets(d) {
     <div class="covBody">${renderBlocks(d.cover.blocks)}</div>
     <div class="covHow"><b>일곱이 할 때만 씁니다</b>
       <div>여섯이 하면 <b>이 한 장을 빼세요.</b></div>
-      <div>형사는 용의자가 아닙니다 — 아무도 형사를 지목하지 않습니다.</div>
+      <div>재해조사관은 용의자가 아닙니다 — 아무도 재해조사관을 지목하지 않습니다.</div>
       <div class="covWarn">안쪽 두 면은 본인만 봅니다.</div></div>`, 'cover');
   const [inner1, inner2] = chainHalves(d.inner.slice(0, 2), 2,
     (f) => String(f.title).split(/\s*·\s*/)[0]);
-  // 형사는 숨길 시나리오가 없어 넷째 면이 없다 — 없는 면을 가리키지 않는다.
+  // 재해조사관은 숨길 시나리오가 없어 넷째 면이 없다 — 없는 면을 가리키지 않는다.
   // 인물 시트와 같은 방향으로 접는다 — 표지가 오른쪽 반, 뒷장 왼쪽 칸이 펼친 왼쪽이다.
-  return sheet(blankHalf('형사 시트는 이 한 장뿐입니다'), cover, `${d.name}`)
+  return sheet(blankHalf('재해조사관 시트는 이 한 장뿐입니다'), cover, `${d.name}`)
     + sheet(inner1, inner2, `${d.name}`);
 }
 
@@ -399,7 +399,7 @@ export function genPersons(parsed, data = {}) {
       <tr><th style="width:22%">종이</th><td><b>A4 가로</b></td></tr>
       <tr><th>인쇄</th><td><b>양면 · 「짧은 쪽 넘김」</b> · 배율 100%(「페이지에 맞춤」을 끄세요)</td></tr>
       <tr><th>장수</th><td><b>${list.length * 2 + (cop ? 1 : 0)}장</b>(이 안내 면을 빼고). <b>한 사람에 두 장</b>입니다
-        ${cop ? '— 마지막 한 장이 <b>형사(재해조사관)</b> 시트이고(한 장뿐), <b>여섯이 하면 그 장을 뺍니다</b>' : ''}</td></tr>
+        ${cop ? '— 마지막 한 장이 <b>재해조사관</b> 시트이고(한 장뿐), <b>여섯이 하면 그 장을 뺍니다</b>' : ''}</td></tr>
       <tr><th>접기</th><td>한 사람의 두 장 가운데 <b>이름이 크게 찍힌 장(바깥 장)</b>을 밖으로, 다른 장(안쪽 장)을 그 안에
         포개어 가운데 점선을 <b>세로로 함께</b> 접습니다. 점선 아래에 이름과 「바깥 장 · 안쪽 장」이 적혀 있습니다.
         <b>「1면 · 공개 프로필」이 위로</b>, 접힌 선이 왼쪽에 오게 두면 바깥에는 겉표지와 빈 뒤표지만 보입니다</td></tr>
