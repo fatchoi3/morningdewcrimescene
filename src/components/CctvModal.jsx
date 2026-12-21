@@ -295,7 +295,8 @@ function CctvModal({ item, evidence = [], onCollect, onClose, autoCollect = fals
           </div>
         )}
 
-        <p className="cctv-help">시간대 칩 → 분단위 ❓를 고르면 그 시점의 동선(화살표)이 보입니다. 평면도의 인물 ❓(또는 아래 「❓ 이 장면의 인물」 단추)를 누르면 단서를 확보하고 여기서 바로 펼쳐 봅니다.</p>
+        {/* 한 문단에 단계 셋을 다 적어 아무도 끝까지 읽지 않았다 — 할 일 두 개만 */}
+        <p className="cctv-help">❓ 시각을 고르면 그 시점의 동선이 보입니다. 인물 ❓를 누르면 단서로 확보합니다.</p>
       </div>
     </div>
   );

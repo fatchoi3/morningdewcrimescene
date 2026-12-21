@@ -99,7 +99,8 @@ function buildLocations() {
   const rooms = roomEntries.map((r) => ({
     id: r.code,
     kind: 'room',
-    label: r.room?.label || r.title,
+    // 정본 데이터의 「목사방」은 화면 다른 곳(목표 · 위치 줄)의 「목사님 방」과 달라 솔로에선 한 이름으로 쓴다
+    label: r.person === '목사' ? '목사님 방' : (r.room?.label || r.title),
     person: r.person,
     stage: r.person === '목사' ? 2 : 1,   // 목사방(현장)은 중간점검에 개방
     bg: ROOM_BG[r.person] || 'linear-gradient(160deg,#1c2230,#0c1018)',

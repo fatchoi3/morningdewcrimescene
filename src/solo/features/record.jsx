@@ -54,7 +54,7 @@ function RadioLog({ items }) {
 function PersonCard({ p, role }) {
   return (
     <div className="s-person-card">
-      <Avatar person={p.name} image={p.image} size={56} />
+      <Avatar person={p.name} image={p.image} size={56} sid={/^S\d$/.test(p.id || '') ? p.id : undefined} />
       <div className="pc-body">
         <div className="pc-name">{p.name} <span className="s-tag">{p.occupation}</span>{role && <span className="s-tag danger">{role}</span>}</div>
         <div className="pc-meta">{[p.age ? `${p.age}세` : '', p.gender, p.family].filter(Boolean).join(' · ')}</div>
@@ -83,6 +83,7 @@ const FILTERS = [
   { id: 'gamsik', label: '🔬 감식', test: (c) => c.type === '감식' },
   { id: 'talk', label: '🗣 증언', test: (c) => c.type === '증언' },
 ];
+const TYPE_LABEL = { '특수': '⭐ 추리', '감식': '🔬 감식', '증언': '🗣 증언' };
 function ClueGroups({ clues, onOpen, fresh = [] }) {
   const [f, setF] = useState('all');
   // 찾기 — 단서가 백 장을 넘자 한 장을 찾느라 열 번 넘게 밀었다(2026-10-08 시험, 두 사람)
@@ -119,7 +120,8 @@ function ClueGroups({ clues, onOpen, fresh = [] }) {
             {groups[g].map((c) => (
               <button key={c.code} className={cardCls(c)} onClick={() => onOpen(c.code)}>
                 <div className="cn" style={{ fontSize: '.9rem' }}>{fresh.includes(c.code) ? '🆕 ' : ''}{c.title}</div>
-                <div className="cm">{c.type || '보통'}</div>
+                {/* 「보통·특수」는 데이터 속 분류 이름이라 화면엔 위 거르기 칩과 같은 말로만 쓴다 */}
+                {TYPE_LABEL[c.type] && <div className="cm">{TYPE_LABEL[c.type]}</div>}
               </button>
             ))}
           </div>

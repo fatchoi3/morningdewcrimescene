@@ -247,7 +247,7 @@ function WalletModal({ clue, onClose }) {
   const [sel, setSel] = useState(null);
   const it = sel != null ? items[sel] : null;
   return (
-    <Shell title={<>{clue.title}<span className="s-tag">지갑</span></>} onClose={onClose}>
+    <Shell title={<>{clue.title}{clue.person && clue.person !== '공용' && <span className="s-tag">{clue.person}</span>}</>} onClose={onClose}>
       <p className="s-detail" style={{ marginBottom: 10 }}>{clue.detail || '지갑 속 항목을 눌러 내용물을 확인하세요.'}</p>
       <div className="s-wallet">
         {items.map((item, i) => (

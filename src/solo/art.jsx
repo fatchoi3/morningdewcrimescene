@@ -344,9 +344,16 @@ function AvatarSVG({ person, size = 64 }) {
   );
 }
 
-/** 인물 초상 — suspect.image가 있으면 우선, 없으면 SVG 아바타. */
-export function Avatar({ person, image, size = 64 }) {
+/** 인물 초상 — sid 가 있으면 서 있는 그림(stand)의 머리 쪽을 잘라 쓴다. 지목 화면이 「지」 둘을 포함한
+ *  첫 글자 동그라미뿐이라 누가 누군지 얼굴로 못 알아봤다(실제 얼굴 사진 people/sN.png 는 저장소에 없다).
+ *  그다음 suspect.image, 없으면 SVG 아바타. */
+export function Avatar({ person, image, size = 64, sid }) {
+  const [standOk, setStandOk] = useState(!!sid);
   const [imgOk, setImgOk] = useState(!!image);
+  if (sid && standOk) {
+    return <img src={assetUrl(`/images/people/stand/${sid}.png`)} alt="" onError={() => setStandOk(false)}
+      style={{ width: size, height: size, objectFit: 'cover', objectPosition: '50% 0%', borderRadius: 12, display: 'block', background: '#ffffff10', flex: 'none' }} />;
+  }
   if (image && imgOk) {
     return <img src={image} alt="" onError={() => setImgOk(false)}
       style={{ width: size, height: size, objectFit: 'cover', borderRadius: 12, display: 'block' }} />;

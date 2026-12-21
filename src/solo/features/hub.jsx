@@ -56,7 +56,7 @@ function MenuButton({ onOpen }) {
   const cancel = () => { clearTimeout(timer.current); timer.current = null; };
   return (
     <button className="hall-hud-btn" title="운영자 메뉴 — 길게 누르세요" aria-label="운영자 메뉴 — 길게 누르세요"
-      style={{ marginLeft: 24, opacity: 0.5, userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', touchAction: 'manipulation' }}
+      style={{ marginLeft: 14, opacity: 0.5, userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none', touchAction: 'manipulation' }}
       onPointerDown={() => { cancel(); timer.current = setTimeout(onOpen, 600); }}
       onPointerUp={cancel} onPointerLeave={cancel} onPointerCancel={cancel}
       onContextMenu={(e) => e.preventDefault()}>⚙</button>
@@ -143,6 +143,8 @@ export function HallNav({ locations, stage, progressStage, collectedSet, state, 
   const pannable = edge.l || edge.r;
   return (
     <div className="aa-fs">
+      {/* 폰 세로에선 복도 그림이 가운데 띠로만 그려져 위아래가 검게 비었다 — 방 화면처럼 같은 그림을 흐리게 깐다 */}
+      <div className="aa-backdrop" aria-hidden="true"><HallBg name={view} /></div>
       <div className={`hall-cam${overview ? ' overview' : ''}`} ref={camRef} onScroll={syncEdge}>
       <div className="hall-fit">
           <HallBg name={view} />

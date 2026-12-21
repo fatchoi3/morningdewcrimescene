@@ -18,7 +18,8 @@ import { TutorialCoach } from './tutorial.jsx';
 function ClueAsk({ c, k, onPick }) {
   return (
     <button className={k.done ? 'done' : k.asked ? 'asked' : k.flavor ? 'flavor' : 'new'} onClick={() => onPick(c.code)}>
-      {k.done ? '✅ ' : k.asked ? '✔ ' : k.flavor ? '💬 ' : '❗ '}{clueIcon(c)} “{c.title}” 에 대해 묻는다
+      {/* 「💬 🔎 “…” 에 대해」처럼 그림이 둘 겹치고 조사 앞이 띄어 있었다 — 표시 하나 · 「」 · 붙여 쓰기 */}
+      {k.done ? '✅ ' : k.asked ? '✔ ' : k.flavor ? '💬 ' : '❗ '}「{c.title}」에 대해 묻는다
     </button>
   );
 }
@@ -408,7 +409,7 @@ export function CrossExamView({ suspect, location, state, collectedClues, phase 
   const dlgAdvance = line ? advance : (cur && canPress) ? doPress : undefined;
   const tutEnd = tutorialSeen && !state.tutFinaleSeen;
   const dlgHint = line ? '탭하여 계속 ▶'
-    : cur ? (canPress ? '탭하여 더 캐묻는다 ▶' : (openTopic ? '거짓이다 싶으면 「📁 반박」 · 「↩ 이 이야기로」 돌아간다' : '거짓이다 싶으면 「📁 반박」 · 「↩ 다른 질문」으로 나간다'))
+    : cur ? (canPress ? '탭하여 더 캐묻는다 ▶' : (openTopic ? '거짓이면 「📁 반박」, 아니면 「↩ 이 이야기로」' : '거짓이면 「📁 반박」, 아니면 「↩ 다른 질문」'))
     : openTopic ? (topicHasMore ? '위에서 고르거나 「↩ 다른 이야기」' : '「↩ 다른 이야기」로 돌아가세요')
     // 튜토리얼 마지막 — 질문지로 돌아오면 안내가 그냥 사라져, 셋 모두 글자 없는 🚪 를 짐작으로 눌렀다(튜토리얼 시험).
     //   말풍선으로 띄우면 질문지 아래를 덮어서, 대사창 안내 줄과 빛나는 「🚪 마치기」로 알린다.

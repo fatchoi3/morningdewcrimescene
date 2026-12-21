@@ -50,8 +50,9 @@ export function CaseFileView({ state, onPick, onSubmit, onConfirmLock }) {
           <div className="s-accuse-list">
             {suspects.map((s) => (
               <button key={s.id} className={`s-accuse-row${pick === s.id ? ' on' : ''}`} onClick={() => set({ culprit: s.id, method: null, motive: null })}>
-                <Avatar person={s.name} image={s.image} size={44} />
-                <div className="ar-body"><div className="ar-name">{s.name}</div><div className="ar-occ">{s.occupation}</div></div>
+                <Avatar person={s.name} image={s.image} size={44} sid={s.id} />
+                {/* 「샛별이슬 청년부」가 여섯 줄 모두 같아 맡은 일만 남긴다 */}
+                <div className="ar-body"><div className="ar-name">{s.name}</div><div className="ar-occ">{String(s.occupation || '').replace(/^샛별이슬\s*(교회\s*)?청년부\s*/, '')}</div></div>
                 <span className="ar-radio">{pick === s.id ? '◉' : '○'}</span>
               </button>
             ))}
@@ -66,7 +67,7 @@ export function CaseFileView({ state, onPick, onSubmit, onConfirmLock }) {
       ) : (
         <>
           <div className="s-accuse-row on" style={{ cursor: 'default' }}>
-            <Avatar person={picked?.name} image={picked?.image} size={44} />
+            <Avatar person={picked?.name} image={picked?.image} size={44} sid={picked?.id} />
             <div className="ar-body"><div className="ar-name">{picked?.name}</div><div className="ar-occ">범인으로 확정</div></div>
           </div>
           <Choice title="수법 — 어떻게 죽였는가 (직접 사인이 된 것 하나)" items={METHODS} value={cf.method} onPick={(id) => set({ method: id })} />

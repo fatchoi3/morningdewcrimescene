@@ -187,11 +187,9 @@ export function EndingScreen({ result, collected = [], onNewCase }) {
                 <div style={{ color: '#cfcabb', fontSize: '.8rem', marginLeft: '1.2em' }}>정답: {Object.keys(CONFRONT.accept).map(clueTitle).join(' 또는 ')}</div>
               )}
             </div>
-            {perfect && (
-              <div style={{ marginTop: 6, color: 'var(--gold)', fontWeight: 800 }}>★ 범인·수법·동기에 결정적 증거까지 — 완벽한 해결</div>
-            )}
+            {/* 「★ … 완벽한 해결」은 제목과, 「진범 … 직접 사인」은 범인을 맞혔을 때 ✓ 줄 · 정답 줄과 같은 말이라 뺀다 — 범인을 틀렸을 때만 진범을 알린다 */}
           </div>
-          <div style={{ marginTop: 10, fontSize: '.9rem', color: '#cfcabb' }}>진범 <b style={{ color: '#fff' }}>{cast.S4.name}</b> · 직접 사인 <b style={{ color: '#fff' }}>베개 질식</b></div>
+          {!r.culpritRight && <div style={{ marginTop: 10, fontSize: '.9rem', color: '#cfcabb' }}>진범 <b style={{ color: '#fff' }}>{cast.S4.name}</b> · 직접 사인 <b style={{ color: '#fff' }}>베개 질식</b></div>}
         </div>
         <div className="s-reveal">
           <h2 style={{ textAlign: 'center' }}>사건의 전말</h2>
