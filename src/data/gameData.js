@@ -660,7 +660,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
   'MEXF-73': {
     title: '설하정 약통',
     description: '책상 위에서 설하정 약통을 발견했다.',
-    detail: '협심증 응급약 설하정 통이다. 겉에는 딸기향 함유라고 적혀 있고 노란 알약이 5알밖에 남아있지 않다. 그런데 통을 열어도 딸기향이 거의 나지 않는다.',
+    detail: '협심증 응급약 설하정 통이다. 겉에는 딸기향 함유라고 적혀 있고 노란 알약이 5알밖에 남아 있지 않다. 그런데 통을 열어도 딸기향이 거의 나지 않는다.',
     image: '/images/설화정약통.jpg',
     type: '보통',
     person: '목사'
@@ -676,7 +676,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
   'HODM-06': {
     title: '작은 약통',
     description: '침대 머리 맡에서 발견한 작은 약통이다.',
-    detail: '알약이 1알 밖에 남아있지 않다. 하얀 알약에 "GTN" 각인이 새겨져있다. 통을 열었을 때 특유의 딸기향이 진하게 났다.',
+    detail: '알약이 1알밖에 남아 있지 않다. 하얀 알약에 "GTN" 각인이 새겨져 있다. 통을 열었을 때 특유의 딸기향이 진하게 났다.',
     image: '/images/작은약통.jpg',
     type: '보통',
     person: '목사',
@@ -864,7 +864,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
                 { from: 'me', text: '빚이 그렇게 많은 줄도 모르고 나 혼자 다 뒤집어썼어. 난 언니가 알고 떠넘긴 줄 알았어.', time: '전날 21:12' },
                 { from: 'me', text: '근데 통장 정리하다 봤어. 언니가 내 빚… 몇 년째 대신 갚아온 거.', time: '전날 21:13' },
                 { from: 'me', text: '왜 말 안 했어. 나 진짜 언니 원망했는데.', time: '전날 21:13' },
-                // ↓ 언니의 장문 고백 (반전의 핵심) — 한다영 폰에 남아있음
+                // ↓ 언니의 장문 고백 (반전의 핵심) — 한다영 폰에 남아 있음
                 { from: 'them', text: '…알아버렸구나.', time: '전날 21:30' },
                 { from: 'them', text: '그땐 그냥 너 잘 되라고 다 넘긴 거였어. 난 자리 잡았으니까. 빚이 그렇게 숨어 있을 줄 누가 알았겠니.', time: '전날 21:31' },
                 { from: 'them', text: '근데 막상 빚이 터지고 보니 포기한 나는 쏙 빠지고, 너 혼자 다 안게 됐잖아. 그게 계속 마음에 걸렸어.', time: '전날 21:32' },
@@ -951,7 +951,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
       },
       {
         title: '7월 2일',
-        content: '오늘 애들이랑 생일 얘기가 나왔다. 다음 달이 내 생일 — 8월 15일, 광복절이라 아무도 안 까먹는다. 언니도 잊진 않았겠지..'
+        content: '오늘 애들이랑 생일 얘기가 나왔다. 다음 달이 내 생일 — 8월 15일, 광복절이라 아무도 안 까먹는다. 언니도 잊진 않았겠지…'
       }
     ]
   },
@@ -998,7 +998,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
   'TYQD-94': { // 가방 
     title: '플라스틱 통 [단백질]',
     description: '{{S1.short}}의 가방 안에서 발견되었다.',
-    detail: '라벨에 "단백질"이라고 적혀있다. 안에 플라스틱 스쿱이 들어있다.',
+    detail: '라벨에 "단백질"이라고 적혀있다. 안에 플라스틱 스쿱이 들어 있다.',
     image: '/images/단백질.jpg',
     type: '보통',
     person: '{{S1}}'
@@ -1006,7 +1006,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
   'OYJW-26': { // 가방 
     title: '플라스틱 통 [요힘빈]',
     description: '{{S1.short}}의 가방 안에서 발견되었다.',
-    detail: '라벨에 "요힘빈"이라고 적혀있다. 안에 플라스틱 스쿱이 들어있다.',
+    detail: '라벨에 "요힘빈"이라고 적혀있다. 안에 플라스틱 스쿱이 들어 있다.',
     image: '/images/요힘빈.jpg',
     type: '보통',
     person: '{{S1}}'
@@ -1227,7 +1227,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
     pages: [
       {
         title: '6월 27일',
-        content: '딱히 나는 생일을 챙기는 걸 좋아하진 않는다. 내 생일(3월 2일)에도 그냥 조용한 하루가 제일 편하다. 그래도 동생은 기억했으면 좋겠다..'
+        content: '딱히 나는 생일을 챙기는 걸 좋아하진 않는다. 내 생일(3월 2일)에도 그냥 조용한 하루가 제일 편하다. 그래도 동생은 기억했으면 좋겠다…'
       },
       {
         title: '6월 30일',
@@ -1302,7 +1302,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
                 { from: 'them', text: '빚이 그렇게 많은 줄도 모르고 나 혼자 다 뒤집어썼어. 난 언니가 알고 떠넘긴 줄 알았어.', time: '전날 21:12' },
                 { from: 'them', text: '근데 통장 정리하다 봤어. 언니가 내 빚… 몇 년째 대신 갚아온 거.', time: '전날 21:13' },
                 { from: 'them', text: '왜 말 안 했어. 나 진짜 언니 원망했는데.', time: '전날 21:13' },
-                // ↓ 언니의 장문 고백 (반전의 핵심) — 한다영 폰에도 남아있음
+                // ↓ 언니의 장문 고백 (반전의 핵심) — 한다영 폰에도 남아 있음
                 { from: 'me', text: '…알아버렸구나.', time: '전날 21:30' },
                 { from: 'me', text: '그땐 그냥 너 잘 되라고 다 넘긴 거였어. 난 자리 잡았으니까. 빚이 그렇게 숨어 있을 줄 누가 알았겠니.', time: '전날 21:31' },
                 { from: 'me', text: '근데 막상 빚이 터지고 보니 포기한 나는 쏙 빠지고, 너 혼자 다 안게 됐잖아. 그게 계속 마음에 걸렸어.', time: '전날 21:32' },
@@ -1539,7 +1539,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
     pages: [
       { title: '6월 28일', content: '교단에 제출할 서류를 다시 들여다봤다. 괜히 마음이 무겁다.\n\n지난 일은 지난 일이다. 여기까지 오는 데 얼마나 애를 썼는데. 흔들리지 말자.' },
       { title: '7월 1일', content: '목사님이 요즘 내 이력을 자꾸 물으신다. 그저 관심이시겠지… 그렇게 믿고 싶다.' },
-      { title: '7월 2일', content: '새벽 기도. 마음을 다잡는다.\n\n맡은 일에 부끄럽지 않게..' }
+      { title: '7월 2일', content: '새벽 기도. 마음을 다잡는다.\n\n맡은 일에 부끄럽지 않게…' }
     ]
   },
 

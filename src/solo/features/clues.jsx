@@ -329,7 +329,7 @@ function HandwritingModal({ clue, title, collectedSet, onClose }) {
   );
 }
 
-// ── 폰 모달 — 실제 휴대폰 화면처럼(홈 → 앱 → 상세) ─────────────────────────────
+// ── 폰 모달 — 실제 핸드폰 화면처럼(홈 → 앱 → 상세) ─────────────────────────────
 const PHONE_APP_ICON = { contacts: '📇', kakao: '💬', sms: '✉️', calls: '📞', browser: '🌐', photos: '🖼️', gallery: '🖼️', messages: '✉️' };
 // 문자(sms)는 카톡과 같은 chats 구조라 대화 UI를 그대로 쓴다. 전화(calls)는 통화 기록.
 const isChatApp = (t) => t === 'kakao' || t === 'sms';
@@ -375,7 +375,7 @@ function PhoneModal({ code, clue, onClose, recoveredInit = false, onRecovered })
         {!app ? (
           <div className="s-phone-screen s-phone-home">
             <div className="s-phone-owner">📱 {clue.phone.owner || clue.title}</div>
-            <div className="s-phone-sub">압수 휴대폰 · 앱을 눌러 확인하세요</div>
+            <div className="s-phone-sub">압수 핸드폰 · 앱을 눌러 확인하세요</div>
             <div className="s-app-grid">
               {apps.map((a) => (
                 <button key={a.id} className="s-app-ic" onClick={() => { setAppId(a.id); setChatIdx(null); }}>

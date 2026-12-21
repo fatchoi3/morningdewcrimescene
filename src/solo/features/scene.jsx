@@ -155,7 +155,7 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
       )}
       {!isLab && location.objects.map((code, i) => {
         const c = getClue(code); if (!c) return null;
-        if (c.phone && stage < 3) return null;   // 휴대폰은 2차 심문(stage 3)에 해금 — 그 전엔 방에 안 보임
+        if (c.phone && stage < 3) return null;   // 핸드폰은 2차 심문(stage 3)에 해금 — 그 전엔 방에 안 보임
         const have = collectedSet.has(code);
         const p = hotspotFor(location, code, i);
         const isGamsik = c.type === '감식';
@@ -207,10 +207,10 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
                     <rect x="2" y="2" width="96" height="96" rx="6" vectorEffect="non-scaling-stroke" /></>}
             </svg>
             {have && <span className="s-zone-check">✓</span>}
-            {/* 새로 할 수 있게 된 것에만 알림 — 감식 의뢰 가능, 2차에 열린 휴대폰.
+            {/* 새로 할 수 있게 된 것에만 알림 — 감식 의뢰 가능, 2차에 열린 핸드폰.
                 안 챙긴 일반 단서까지 붙이면 방마다 느낌표 범벅이라 테두리로 충분하다. */}
             {!have && ((isGamsik && lab?.ready(code) && !req) || (c.phone && stage >= 3)) && (
-              <span className="s-alert" title={isGamsik ? '감식 의뢰할 수 있다' : '휴대폰을 볼 수 있게 됐다'}>!</span>
+              <span className="s-alert" title={isGamsik ? '감식 의뢰할 수 있다' : '핸드폰을 볼 수 있게 됐다'}>!</span>
             )}
             {/* 그림에 그 물건이 안 그려진 자리(침대 위 성경책)는 이름표를 늘 보인다 — 빈 육각형만 보고 무엇인지 몰랐다 */}
             <span className={`s-zone-lab${p.label ? ' always' : ''}`}>{!have && typeof p.label === 'string' ? p.label : zoneLab}</span>
@@ -271,18 +271,32 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
             </button>
           )}
           {/* 아직 조사하지 않은 것을 위로 — 목사님 방 목록 맨 아래 넷을 못 보고 「다 했다」고 여겼다(12회차) */}
-          {[...shown].sort((a, b) => (collectedSet.has(a) ? 1 : 0) - (collectedSet.has(b) ? 1 : 0)).map((code) => {
+          {/* 못 챙긴 물건이 모두 「아직 조사하지 않은 물건」 한 줄이라 어느 게 어느 것인지 몰랐다(12-21 검수) —
+              그림 속 자리(왼쪽 위 …)를 붙이고 왼쪽부터 세운다. 같은 자리가 둘 이상이면 번호를 단다 */}
+          {(() => {
+            const whereOf = (code) => {
+              const p = hotspotFor(location, code, location.objects.indexOf(code));
+              const h = p.x < 34 ? '왼쪽' : p.x > 66 ? '오른쪽' : '가운데';
+              const v = p.y < 40 ? ' 위' : p.y > 62 ? ' 아래' : '';
+              return { x: p.x, txt: h === '가운데' && !v ? '가운데' : h + v };
+            };
+            const todo = shown.filter((c) => !collectedSet.has(c)).map((c) => ({ code: c, ...whereOf(c) })).sort((a, b) => a.x - b.x);
+            const tally = {}; todo.forEach((t) => { tally[t.txt] = (tally[t.txt] || 0) + 1; });
+            const seen = {}; const whereTxt = {};
+            todo.forEach((t) => { seen[t.txt] = (seen[t.txt] || 0) + 1; whereTxt[t.code] = tally[t.txt] > 1 ? `${t.txt} 물건 ${'①②③④⑤⑥⑦⑧⑨'[seen[t.txt] - 1] || seen[t.txt]}` : `${t.txt} 물건`; });
+            return [...todo.map((t) => t.code), ...shown.filter((c) => collectedSet.has(c))].map((code) => {
             const c = getClue(code);
             const have = collectedSet.has(code);
             const isGamsik = c?.type === '감식';
             const req = isGamsik && lab ? lab.requested(code) : false;
             const label = have ? `✓ ${c.title}`
               : isGamsik ? (req ? '🔬 분석 중…' : lab?.ready(code) ? '🔬 감식 의뢰할 수 있는 것' : '🧪 채취물이 더 필요한 것')
-              : '🔍 아직 조사하지 않은 물건';
+              : `🔍 ${whereTxt[code]}`;
             return (
               <button key={code} className={have ? 'done' : 'new'} onClick={() => { if (!isGamsik || have) setListOpen(false); pickCode(code); }}>{label}</button>
             );
-          })}
+          });
+          })()}
         </div>
       )}
 

@@ -257,7 +257,7 @@ export default function SoloApp() {
               const confessed = (state.broke?.[suspectId] || []).some((e) => e.confess);
               // 지운 대화를 살리지 않은 폰은 「지운 대화」로 받지 않는다 — 열어 보지도 않은 대화로 깨졌다(16회차)
               const r = (code === 'YJWR-74' && suspectId === 'S4' && !(state.recovered || []).includes(code))
-                ? { result: 'soft', text: '(휴대폰을 힐끗 본다) …제 휴대폰이요. 보실 거면 보십시오. 숨길 대화는 없습니다.' }
+                ? { result: 'soft', text: '(핸드폰을 힐끗 본다) …제 핸드폰이요. 보실 거면 보십시오. 숨길 대화는 없습니다.' }
                 : presentOn(suspectId, stId, code, confessed, state.collected || []);
               if (r.result === 'contradict') {
                 const bk = { ...(state.broke || {}) };

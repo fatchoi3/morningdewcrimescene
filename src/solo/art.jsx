@@ -187,7 +187,7 @@ function Lab({ p }) {
   );
 }
 
-// ── 압수 소지품(휴대폰 테이블) ──
+// ── 압수 소지품(핸드폰 테이블) ──
 function EvidenceTable({ p }) {
   return (
     <>
@@ -479,16 +479,17 @@ export function HallBg({ name }) {
 // ── 엔딩 히어로 (실제 그림 /images/ending.{jpg,png} 있으면 우선) ──
 export function EndingArt({ good }) {
   return (
-    <div style={{ position: 'relative', height: 130, borderRadius: 12, overflow: 'hidden' }}>
+    // 그림 없이 체크 표시만 있던 어두운 칸(12-21 검수) — 맞히면 새벽 숙소와 경찰차, 놓치면 비 내리는 밤
+    <div style={{ position: 'relative', height: 160, borderRadius: 12, overflow: 'hidden' }}>
       <EndingSVG good={good} />
-      <HybridImg candidates={['/images/ending.jpg', '/images/ending.png']} style={COVER} />
+      <HybridImg key={good ? 'g' : 'b'} candidates={[good ? '/images/ending-good.jpg' : '/images/ending-bad.jpg']} style={COVER} />
     </div>
   );
 }
 function EndingSVG({ good }) {
   const c = good ? '#6fae4e' : '#c06868';
   return (
-    <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" style={{ width: '100%', height: 130, borderRadius: 12, display: 'block' }}>
+    <svg viewBox="0 0 800 200" preserveAspectRatio="xMidYMid slice" style={{ width: '100%', height: 160, borderRadius: 12, display: 'block' }}>
       <rect width="800" height="200" fill="#0f0e0c" />
       <circle cx="400" cy="100" r="70" fill="none" stroke={c} strokeWidth="4" opacity="0.5" />
       <path d={good ? 'M366,100 l22,22 l46,-52' : 'M378,78 l44,44 M422,78 l-44,44'} fill="none" stroke={c} strokeWidth="8" strokeLinecap="round" />

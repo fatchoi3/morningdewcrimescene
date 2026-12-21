@@ -493,7 +493,7 @@ export function CrossExamView({ suspect, location, state, collectedClues, phase 
               이 이야기에서 더 들을 것은 없습니다.
             </p>
           )}
-          <button className="end" onClick={() => setOpenTopicId(null)}>↩ 다른 이야기를 꺼낸다</button>
+          {/* 「↩ 다른 이야기를 꺼낸다」 줄은 대사창의 「↩ 다른 이야기」와 같은 일이라 뺐다(12-21 검수) */}
         </div>
       )}
 

@@ -66,8 +66,8 @@ export function StartScreen({ started, continueCount, onStart, onContinue, onRes
 // ── 브리핑 (역전재판식 VN 시퀀스) ─────────────────────────────────────────
 export function BriefingVN({ onDone }) {
   const beats = [
-    { loc: '프롤로그', text: briefing.subtitle },
-    ...briefing.lines.map((l) => ({ text: l })),
+    // 첫 줄이 시작 화면 부제(「수련회에서 벌어진 죽음 — 당신은 수사관입니다」)와 같아 한 번 더 읽혔다 — 본문부터
+    ...briefing.lines.map((l, k) => (k === 0 ? { loc: '프롤로그', text: l } : { text: l })),
   ];
   const [i, setI] = useState(0);
   const dlgRef = useRef(null);
@@ -93,7 +93,7 @@ export const event1Beats = () => [
     { loc: '무전', text: t('"…수사관님, 국과수입니다. {{victim.full}} 1차 부검 소견이 나왔습니다."') },
     { loc: '부검 소견', text: '"사인은 단순 심장 발작이 아닙니다. 코와 입 주변의 압박흔, 안면의 점상출혈 — 질식 소견입니다."' },
     { loc: '수사 전환', text: '단순 발작사가 아니다. 사건은 지금부로 살인 사건으로 전환된다.' },
-    { text: '통제 중이던 목사님 방이 개방되었다. 압수했던 CCTV 원본과 관계자 휴대폰도 열람할 수 있다.' },
+    { text: '통제 중이던 목사님 방이 개방되었다. 압수했던 CCTV 원본과 관계자 핸드폰도 열람할 수 있다.' },
     // 3장에 맡기면 곧바로 나온다 — 「한꺼번에」만 적어 두니 틀린 말이 됐다(19회차)
     { text: '감식반이 합류했다. 채취물을 가져가면 감식 의뢰실에서 분석을 맡길 수 있다 — 지금 맡기면 결과는 2차 심문이 열릴 때 한꺼번에, 그 뒤에 맡기면 곧바로 나온다.' },
     { text: '…낮의 진술들을 물증으로 검증할 차례다. 거짓말은 반드시 무너진다.' },

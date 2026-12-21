@@ -11,7 +11,7 @@ export function AdminPanel({ state, onClose, onUpdate, onCollectAll, onClearClue
         <div className="s-modal-h"><div className="mt">⚙ 운영자 모드 <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: '.8rem' }}>(테스트용)</span></div><button className="mx" onClick={onClose}>✕</button></div>
         <div className="s-modal-b">
           <div className="s-adm-row">
-            <div><div style={{ fontWeight: 800 }}>전 구역 개방</div><div style={{ fontSize: '.78rem', color: 'var(--muted)' }}>단계 잠금 없이 모든 방·CCTV·휴대폰·감식·목사님 방 입장 + 2차 심문</div></div>
+            <div><div style={{ fontWeight: 800 }}>전 구역 개방</div><div style={{ fontSize: '.78rem', color: 'var(--muted)' }}>단계 잠금 없이 모든 방·CCTV·핸드폰·감식·목사님 방 입장 + 2차 심문</div></div>
             <button className={`s-adm-toggle${state.admin ? ' on' : ''}`}
               onClick={() => onUpdate(state.admin ? { admin: false } : { admin: true, eventSeen: true, tutorialSeen: true, tutRecordDone: true, tutFinaleSeen: true })}>
               {state.admin ? 'ON' : 'OFF'}
