@@ -922,6 +922,24 @@ export function visibleStatements(sid, collected = [], unlocked = [], phase = 1)
   }).map((s) => (s.after && have.has(s.after.whenClue) ? { ...s, text: s.after.text ?? s.text, press: 'press' in s.after ? s.after.press : s.press } : s));
 }
 
+/** 심문으로 얻는 단서라면 어디서 얻는지 한 줄 — 결말 「놓침」에 붙인다(20회차: 어디서 얻는지 몰랐다).
+ *  캐묻기 증언 · 반박 보상 · 단서로 물어 얻는 것 순으로 찾고, 없으면 ''. */
+export function howToGetByTalk(code, nameOf = (sid) => sid) {
+  for (const [sid, m] of Object.entries(GRANTS)) {
+    for (const [stId, c] of Object.entries(m)) {
+      if (c === code) return `${nameOf(sid)}의 「${stOf(sid, stId)?.q || ''}」 대답을 한 번 더 캐물어서`;
+    }
+  }
+  for (const [sid, d] of Object.entries(DATA)) {
+    const s = d.statements.find((x) => x.contradict?.grants === code);
+    if (s) return `${nameOf(sid)}의 「${s.q}」에 반박해서`;
+  }
+  for (const [sid, m] of Object.entries(CLUE_REACT)) {
+    if (Object.values(m).some((v) => v && typeof v === 'object' && v.grants === code)) return `${nameOf(sid)}에게 관련 단서로 물어서`;
+  }
+  return '';
+}
+
 /** 캐묻기 → { text, unlock?, grants? } (grants: 대화로 확보되는 증언 단서 코드) */
 export function pressOf(sid, stId) {
   const s = stOf(sid, stId);

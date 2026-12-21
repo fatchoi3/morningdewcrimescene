@@ -12,7 +12,7 @@ import {
 } from './content.js';
 import {
   STAGE_LABEL, STAGE_BANNER, SCENE_NEEDED, TRUST_MAX,
-  computeStage, interrogatedCount, sceneClueCount, scoreCase, CONFRONT,
+  computeStage, interrogatedCount, notTalkedIds, sceneClueCount, scoreCase, CONFRONT,
 } from './lib/game.js';
 import { pressOf, presentOn, sameGrantCodes } from './interrogation.js';
 import { HallNav } from './features/hub.jsx';
@@ -212,8 +212,21 @@ export default function SoloApp() {
     : `용의자 심문 ${interrogatedCount(state)}/${suspectIds.length}`
       + (progressStage >= 2 ? ` · 현장 단서 ${Math.min(sceneClueCount(state), SCENE_NEEDED)}/${SCENE_NEEDED}` : '');
   // 다음에 뭘 하면 단계가 열리는지 상시 안내(진행 막힘 방지)
-  const objective = progressStage < 2 ? `용의자 ${suspectIds.length}명을 모두 심문하면 사건이 전환됩니다`
-    : progressStage < 3 ? `목사님 방(현장)의 물건을 ${SCENE_NEEDED}개 이상 조사하면 2차 심문이 열립니다`
+  //   1장은 남은 사람 이름을, 3장은 아직 안 간 곳을 — 「어디까지 하면 끝나나」「폰은 어디 있나」를 몰라
+  //   셋 다 다른 사람 핸드폰을 놓쳤다(20회차). 3장 첫 알림 한 번으로는 아무도 못 봤다.
+  const notTalked = notTalkedIds(state).map((id) => suspects.find((s) => s.id === id)?.name).filter(Boolean);
+  const cctvCodes = locations.all.find((l) => l.id === 'LOC-CCTV')?.inner || [];
+  const downstairs = [!cctvCodes.some((c) => collectedSet.has(c)) && 'CCTV', gamsikGot === 0 && '감식실'].filter(Boolean);
+  const todo3 = [
+    phoneGot < 3 && `📱 방마다 핸드폰(${phoneGot}/${PHONE_CODES.length})`,
+    downstairs.length && `1층(◀) ${downstairs.join('·')}`,
+  ].filter(Boolean);
+  const objective = progressStage < 2
+    ? (notTalked.length && notTalked.length <= 3
+      ? `아직 이야기하지 않은 사람 — ${notTalked.join(' · ')}. 모두와 이야기하면 사건이 전환됩니다`
+      : `용의자 ${suspectIds.length}명과 모두 이야기하면 사건이 전환됩니다`)
+    : progressStage < 3 ? `오른쪽(▶) 목사님 방에서 물건을 ${SCENE_NEEDED}개 이상 조사하면 2차 심문이 열립니다`
+    : todo3.length ? `먼저 볼 곳 — ${todo3.join(' · ')}`
     : '물증으로 2차 심문을 마친 뒤 범인을 지목하세요';
   const recordClues = state.collected.map((c) => getClue(c)).filter((x) => x && x.type !== '방');
 

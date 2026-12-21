@@ -6,7 +6,8 @@
 //   EndingScreen: 엔딩(정/오답 + 사건 전말 + 타임라인)
 // ─────────────────────────────────────────────────────────────────────────────
 import { useRef, useState } from 'react';
-import { briefing, victim, suspects, soloContent } from '../content.js';
+import { briefing, victim, suspects, soloContent, locations } from '../content.js';
+import { howToGetByTalk } from '../interrogation.js';
 import { cast, t } from '../../data/cast.js';
 import { isUiTap, REVEAL, TIMELINE, TIMELINE_CLUES, CONFRONT } from '../lib/game.js';
 import { BriefingArt, EndingArt, StandingFigure } from '../art.jsx';
@@ -160,6 +161,15 @@ export function EndingScreen({ result, collected = [], onNewCase }) {
   const perfect = r.culpritRight && r.methodRight && r.motiveRight && r.evidenceRight;
   const grade = !r.culpritRight ? '오답' : perfect ? '완벽한 해결' : r.evidenceRight ? '증거로 입증' : '범인 정답';
   const clueTitle = (code) => soloContent.getClue?.(code)?.title || code;
+  // 놓친 단서는 어디서 얻는지 한 줄 — 「놓침」만 늘어놓으니 어디서 얻는지 몰랐다(20회차 셋 모두)
+  const whereToGet = (code) => {
+    const c = soloContent.getClue?.(code);
+    const loc = locations.all.find((l) => (l.objects || []).includes(code) || (l.inner || []).includes(code));
+    if (loc) return c?.phone ? `3장에 ${loc.label}에 놓이는 핸드폰` : loc.label;
+    const talk = howToGetByTalk(code, (sid) => suspects.find((s) => s.id === sid)?.name || sid);
+    if (talk) return talk;
+    return c?.viewUnlock ? t(c.viewUnlock).replace(/\s*\(\d{4}\)/g, '') : '';
+  };
   return (
     <div className="solo-wrap">
       <div className="s-body" style={{ paddingTop: 24 }}>
@@ -213,7 +223,8 @@ export function EndingScreen({ result, collected = [], onNewCase }) {
                   {(TIMELINE_CLUES[i] || []).length > 0 && (
                     <div className="s-tl2-ev">🔎 {TIMELINE_CLUES[i].map((c) => {
                       const got = collected.includes(c);
-                      return <span key={c} className={got ? 'got' : 'miss'}>{soloContent.getClue?.(c)?.title || c}{got ? ' ✓' : ' · 놓침'}</span>;
+                      const where = got ? '' : whereToGet(c);
+                      return <span key={c} className={got ? 'got' : 'miss'}>{soloContent.getClue?.(c)?.title || c}{got ? ' ✓' : ' · 놓침'}{where && <small className="s-tl2-where"> — {where}</small>}</span>;
                     })}</div>
                   )}
                 </div>

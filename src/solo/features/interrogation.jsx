@@ -208,8 +208,9 @@ export function CrossExamView({ suspect, location, state, collectedClues, phase 
   const syncMore = (el) => setAskMore(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 12);
   useLayoutEffect(() => { syncMore(askRef.current); });
   const breakableOf = (s) => !brokeOf(s.id) && (s.contradict?.codes || []).some((c) => collected.includes(c));
+  // 거짓을 깬 대답은 그 뒤로 자백한 말을 보인다 — 원래 거짓말로 돌아가 앞뒤가 안 맞았다(20회차 다영)
   const dlgText = line ? line.text
-    : cur ? cur.text
+    : cur ? (bk ? bk.text : cur.text)
     : openTopic ? (leftInTopic > 0
         ? `${openTopic.q} — 더 물어볼 게 ${leftInTopic}가지 남았다.`
         // 「더 들을 게 없다」라고 해 놓고 「💬 더 캐묻는다」가 남아 있으면 거짓말이 된다

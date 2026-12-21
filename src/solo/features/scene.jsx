@@ -292,8 +292,9 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
             const label = have ? `✓ ${c.title}`
               : isGamsik ? (req ? '🔬 분석 중…' : lab?.ready(code) ? '🔬 감식 의뢰할 수 있는 것' : '🧪 채취물이 더 필요한 것')
               : `🔍 ${whereTxt[code]}`;
+            // 고른 뒤에도 목록을 열어 둔다 — 하나 볼 때마다 다시 열어야 했다(20회차 셋)
             return (
-              <button key={code} className={have ? 'done' : 'new'} onClick={() => { if (!isGamsik || have) setListOpen(false); pickCode(code); }}>{label}</button>
+              <button key={code} className={have ? 'done' : 'new'} onClick={() => pickCode(code)}>{label}</button>
             );
           });
           })()}

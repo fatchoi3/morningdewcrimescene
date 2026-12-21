@@ -24,6 +24,11 @@ export function interrogatedCount(state) {
   return suspectIds.filter((id) => any(asked, id) || any(pressed, id) || any(broke, id)
     || any(topics, id) || any(clues, id)).length;
 }
+/** 아직 한 번도 이야기하지 않은 용의자 id — 1장 목표에 이름을 띄운다(20회차: 어디까지 하면 1장이 끝나는지 몰랐다) */
+export function notTalkedIds(state) {
+  const maps = [state.askedQ, state.pressed, state.broke, state.askedT, state.askedC].map((m) => m || {});
+  return suspectIds.filter((id) => !maps.some((m) => (m[id] || []).length >= 1));
+}
 export function sceneClueCount(state) {
   const got = new Set(state.collected || []);
   return crimeSceneCodes.filter((c) => got.has(c)).length;
