@@ -954,3 +954,5 @@ body:has(.hall-hud) .s-toast { top: auto; bottom: calc(86px + env(safe-area-inse
 /* 밝은 벽 앞에서 테두리가 흐렸다 — 밑선을 굵고 진하게 */
 .s-zone-outline { stroke-width: 2.8; }
 .s-zone-outline .under { stroke-width: 7; opacity: .85; }
+/* 20회차 검수 — 질문 표시 뜻 한 줄(질문지 머리 바로 아래, 흐리게) */
+.aa-ask-legend { font-size: .7rem; color: #aab0bd; background: #000000a8; border-radius: 6px; padding: 2px 8px; align-self: flex-start; }

@@ -212,7 +212,7 @@ export function CrossExamView({ suspect, location, state, collectedClues, phase 
   const dlgText = line ? line.text
     : cur ? (bk ? bk.text : cur.text)
     : openTopic ? (leftInTopic > 0
-        ? `${openTopic.q} — 더 물어볼 게 ${leftInTopic}가지 남았다.`
+        ? `${openTopic.q} — 아직 안 물은 것 ${leftInTopic}가지.`
         // 「더 들을 게 없다」라고 해 놓고 「💬 더 캐묻는다」가 남아 있으면 거짓말이 된다
         : topicHasMore ? `${openTopic.q} — 「💬 더 캐묻는다」 하나가 남았다.`
         : `${openTopic.q} — 이 얘기는 더 들을 게 없다. 다른 이야기를 꺼내볼까.`)
@@ -449,6 +449,8 @@ export function CrossExamView({ suspect, location, state, collectedClues, phase 
       {menuOpen && !openTopic && (
         <div className="aa-ask" ref={askRef} onScroll={(e) => { askScroll.current[askKey] = e.currentTarget.scrollTop; syncMore(e.currentTarget); }}>
           <div className="aa-ask-h">🎙 무엇을 물어볼까{isTutorial ? ' · 📖 튜토리얼' : ''}</div>
+          {/* 표시 뜻 — ❗✔✅⚖ 를 처음엔 몰랐다(20회차 둘) */}
+          <div className="aa-ask-legend">❗ 새로 열림 · ✔ 물어봄 · ✅ 거짓 깸 · ⚖ 깰 단서 있음</div>
           {rootSts.length > 0 && <div className="aa-ask-sec">💬 질문</div>}
           {rootSts.map((s) => <Ask key={s.id} s={s} k={sKey(s)} label={qLabel(s)} onPick={pickStatement} tut={tutT && s.id === tutT.stId} breakable={breakableOf(s)} />)}
           {/* 이야깃거리 — 관련 단서를 챙기면 열린다. 파생 질문은 안에 들어가야 보인다 */}

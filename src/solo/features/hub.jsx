@@ -118,6 +118,9 @@ export function HallNav({ locations, stage, progressStage, collectedSet, state, 
   // 전체 보기도 기억한다 — 전체 보기에서 방을 눌러 들어갔다 나오면 확대 화면 처음 자리로 돌아갔다(2026-10-08 시험)
   const [overview, setOverview] = useState(() => !!LAST_SCROLL._overview);
   useEffect(() => { LAST_SCROLL._overview = overview; }, [overview]);
+  // 1층 · 목사님 방 쪽으로 옮기면 크게 보기로 — 켜 둔 전체 보기가 남아 장면이 얇은 띠로 작게 보였다(20회차 둘)
+  const viewRef = useRef(view);
+  useEffect(() => { if (viewRef.current !== view) { viewRef.current = view; setOverview(false); } }, [view]);
   const syncEdge = () => {
     const cam = camRef.current;
     if (!cam) return;

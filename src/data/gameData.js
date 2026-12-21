@@ -456,7 +456,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
   'TQPA-93': { //
     title: '쉐이크 통',
     description: '목사님 책상 위에서 발견되었다.',
-    detail: '{{S1.short}}의 것으로 보이는 쉐이크 통이다. 마시다 남은 내용물이 조금 있다.',
+    detail: '목사님 책상 위에 놓인, {{S1.short}}의 것으로 보이는 쉐이크 통이다. 마시다 남은 내용물이 조금 있다.',
     image: '/images/쉐이크통.jpg',
     type: '보통',
     person: '목사'
