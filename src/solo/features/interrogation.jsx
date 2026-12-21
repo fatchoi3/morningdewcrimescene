@@ -561,7 +561,7 @@ export function CrossExamView({ suspect, location, state, collectedClues, phase 
             </div>
             {presentable.length > 0 && <>
               {/* 인물 칩 — 줄을 넘겨 감싼다(가로로 밀게 두니 오른쪽 끝이 잘려 못 눌렀다, 2026-10-07) */}
-              <p style={{ color: 'var(--muted)', fontSize: '.74rem', margin: '0 2px 8px' }}>이 사람의 말과 얽힌 단서와 이 사람의 소지품만 보여요.</p>
+              <p style={{ color: 'var(--muted)', fontSize: '.74rem', margin: '0 2px 8px' }}>이 사람에게 내밀 만한 단서를 추려 보여요 — 칩으로 더 좁힐 수 있어요.</p>
               {KINDS.length > 1 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, paddingBottom: 6 }}>
                   <button style={chipStyle(!pKind)} onClick={() => setPKind(null)}>모든 종류</button>

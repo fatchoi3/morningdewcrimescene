@@ -581,7 +581,7 @@ export const evidenceMap = withAssetBase(resolveTokens({
           name: '사진',
           photos: [
             { caption: '청년부 통장 사진', image: '/images/청년부통장.jpg' },
-            { caption: '{{S4}} 전도사 수료증', image: '/images/수료증.jpg' }
+            { caption: '{{S4}} 전도사 수료증 — 눌러서 크게 보면 발급번호가 보인다', image: '/images/수료증.jpg' }
           ]
         }
       ]

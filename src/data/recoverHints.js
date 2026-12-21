@@ -6,4 +6,4 @@ export const RECOVER_HINT = {
   'LWUY-33': '생일이 아닙니다 — 목사님 일기장을 끝까지 넘겨, 잊은 적 없다는 기념일을 찾아보세요',
   'YJWR-74': '생일이 아닙니다 — 교단에 낸 그 수료증의 발급번호, 그 뒤 네 자리입니다. 수료증 사진은 목사님 핸드폰 사진첩에 있습니다',
 };
-export const recoverHintFor = (code) => RECOVER_HINT[code] || '상대의 생일 네 자리 — 그 사람의 다이어리를 찾아보세요';
+export const recoverHintFor = (code) => RECOVER_HINT[code] || '핸드폰 주인이 아니라 지운 대화를 나눈 상대의 생일 네 자리 — 그 사람의 다이어리를 찾아보세요';

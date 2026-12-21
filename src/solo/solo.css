@@ -956,3 +956,5 @@ body:has(.hall-hud) .s-toast { top: auto; bottom: calc(86px + env(safe-area-inse
 .s-zone-outline .under { stroke-width: 7; opacity: .85; }
 /* 20회차 검수 — 질문 표시 뜻 한 줄(질문지 머리 바로 아래, 흐리게) */
 .aa-ask-legend { font-size: .7rem; color: #aab0bd; background: #000000a8; border-radius: 6px; padding: 2px 8px; align-self: flex-start; }
+/* 결말 놓침 — 한 줄에 이어 붙어 빽빽했다(22회차) · 놓친 것은 한 줄씩 */
+.s-tl2-ev span.miss { display: block; width: fit-content; max-width: 100%; margin-top: 3px; }

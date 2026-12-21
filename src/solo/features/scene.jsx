@@ -263,7 +263,7 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
 
       {listOpen && !isLab && (
         <div className="aa-ask s-room-list" ref={listRef} onScroll={(e) => syncList(e.currentTarget)}>
-          <div className="aa-ask-h">📋 {location.label} — 단서 {countGot}/{countable.length}</div>
+          <div className="aa-ask-h">📋 {location.label} — 단서 {countGot}/{countable.length}{shown.length > countable.length ? ` · 빈 물건 ${shown.length - countable.length}` : ''}</div>
           {location.showBody && <button onClick={() => { setListOpen(false); onOpen('__body__'); }}>🔎 시신을 조사한다</button>}
           {roomSuspect && onTalk && (
             <button className={talkPending > 0 ? 'new' : ''} onClick={() => { setListOpen(false); onTalk(roomSuspect.id); }}>
