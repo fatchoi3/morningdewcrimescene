@@ -227,7 +227,7 @@ export function renderBlocks(blocks, opt = {}) {
         const deep = it.indent > base + 1;
         if (deep && !open) { html += `<${tag} class="sub">`; open = true; }
         if (!deep && open) { html += `</${tag}>`; open = false; }
-        html += `<li>${inline(it.text)}</li>`;
+        html += `<li>${inline(it.text.replace(/^\[ \] /, '☐ '))}</li>`;
       }
       if (open) html += `</${tag}>`;
       out += `<${tag} class="mdlist"${b.ordered && b.start > 1 ? ` start="${b.start}"` : ''}>${html}</${tag}>`;
@@ -369,6 +369,7 @@ p { margin: 0 0 1.8mm; line-height: 1.62; }
 .mdtable th { background: #efeae0; color: #14120f; font-size: 8.4pt; font-weight: 800;
               letter-spacing: 0; text-transform: none; border: 0.25mm solid #b9b0a0;
               padding: 1.4mm 2mm; }
+.mdtable th, .mdtable td { word-break: keep-all; overflow-wrap: break-word; }
 .mdtable td { border: 0.25mm solid #cfc7b6; padding: 1.4mm 2mm; vertical-align: top;
               line-height: 1.5; font-size: 8.9pt; }
 .mdimg { max-width: 100%; }

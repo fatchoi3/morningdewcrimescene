@@ -256,8 +256,8 @@ function eventCards(part) {
   let out = page(
     `<h1>${inline(part.title)}</h1>${renderBlocks(lead)}
      <div class="warn"><b>오리고 접는 법</b> — 다음 넉 장이 이벤트 카드입니다. 한 장에 한 카드이고,
-       <b>바깥 테두리를 따라 오려</b> 가운데 점선을 <b>글이 안으로 오게</b> 접습니다.
-       접으면 <b>바깥 두 면이 백지</b>라 아무것도 안 보입니다.<br>
+       <b>바깥 테두리를 따라 오려</b> 점선을 <b>글이 안으로 오게</b> 접습니다.
+       점선이 한가운데가 아니니 <b>긴 쪽을 위로</b> 덮어 놓으세요. 그러면 아무것도 안 보입니다.<br>
        접은 넉 장을 라운드 트랙의 ①②③④ 자리에 그대로 얹어 두고,
        그 라운드가 끝나면 <b>펼쳐서 위(앞면)부터 아래(뒷면)로</b> 읽습니다.</div>`,
     { stage: '준비할 때 오려 둡니다', foot: '야간조 · 이벤트 카드', cls: 'sec-event' },
@@ -366,6 +366,8 @@ function basicSheet(part, before = 0) {
 }
 
 const RUN_CSS = `
+/* 사건 기록판 — 손으로 적는 칸이다. 빈 칸도 글씨가 들어갈 높이를 준다. */
+.sec-record .mdtable td { height: 8mm; }
 /* 이벤트 카드 — A4 한 장이 카드 한 장이다. 위아래 두 칸 사이가 접는 선이다. */
 .evPage { padding: 10mm 12mm; }
 .evCard { border: 0.8mm solid #b8912c; border-radius: 3mm; padding: 5mm 6mm;

@@ -79,7 +79,7 @@ export function genTruthY(parsed, data = {}) {
 
   // ② 한눈에 · 머리말
   if (opening.length) {
-    body += pagesOf('한눈에', opening);
+    body += pagesOf('', opening);
   }
 
   // ③ 본문
@@ -95,10 +95,13 @@ export function genTruthY(parsed, data = {}) {
 
 // h1 은 「부」라서 크게 잡고, 안쪽은 h2 에서만 넉넉히 끊는다.
 function pagesOf(title, blocks) {
-  const chunks = paginate(blocks, { breakAt: 1, budget: 55, softAt: 2 });
+  // 절 끝의 가로줄은 버린다 — 혼자 다음 장으로 넘어가 빈 쪽이 된다.
+  const trimmed = [...blocks];
+  while (trimmed.length && trimmed[trimmed.length - 1].type === 'hr') trimmed.pop();
+  const chunks = paginate(trimmed, { breakAt: 1, budget: 55, softAt: 2 });
   if (!chunks.length) chunks.push([]);
   return chunks.map((chunk, i) => page(
-    (i === 0 && title ? `<h1>${inline(title)}</h1>` : `<div class="cont">${esc(title)} <span>(이어서)</span></div>`)
+    (i === 0 ? (title ? `<h1>${inline(title)}</h1>` : '') : `<div class="cont">${esc(title)} <span>(이어서)</span></div>`)
     + renderBlocks(chunk),
     { foot: '야간조 · 진상 해설서 — 판이 끝난 뒤에 읽습니다' },
   )).join('');

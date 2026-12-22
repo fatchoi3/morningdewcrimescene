@@ -193,7 +193,7 @@ body { padding: 0; }
 .half { --fit: 1; flex: 0 0 148.5mm; width: 148.5mm; height: 210mm;
         padding: 9mm 9mm 6mm; overflow: hidden; position: relative; display: block;
         contain: layout paint; }
-.half.cover { display: flex; flex-direction: column; }
+.half.cover { display: flex; flex-direction: column; padding-bottom: 10mm; }
 .hbody { }
 .foldline { position: absolute; top: 0; bottom: 0; left: 148.5mm;
             border-left: 0.3mm dashed #c3bcae; }
@@ -223,7 +223,7 @@ body { padding: 0; }
                                        font-size: calc(7.6pt * var(--fit)); line-height: 1.35; }
 .half .mdhr { margin: calc(2mm * var(--fit)) 0; }
 .half .mdpre { font-size: calc(7.4pt * var(--fit)); padding: 1.2mm 1.6mm; line-height: 1.35; }
-.half code { font-size: calc(7.3pt * var(--fit)); }
+.half code { font-size: calc(7.3pt * var(--fit)); white-space: normal; }
 /* 두 쪽에 흘린 면의 뒤쪽 머리 */
 .half.cont::before { content: attr(data-cont); display: block; font-size: 7pt; font-weight: 800;
                      color: #8a6d1f; margin-bottom: 1.6mm; }
@@ -267,7 +267,7 @@ body { padding: 0; }
 .howto table { width: 100%; border-collapse: collapse; margin: 3mm 0; font-size: 9.5pt; }
 .howto th, .howto td { border: 0.25mm solid #b9b0a0; padding: 2mm 2.6mm; vertical-align: top;
                        text-align: left; }
-.howto th { background: #efeae0; font-weight: 800; }
+.howto th { background: #efeae0; color: #14120f; font-weight: 800; }
 .howto .warn { font-size: 9.5pt; }
 /* 안내 면의 **뒷면**. 일부러 비워 둔다 — 아래 howtoBack 주석 참고 */
 .howtoBack { width: 297mm; height: 210mm; page-break-after: always;
@@ -285,7 +285,7 @@ body { padding: 0; }
 const FIT = `<script>
 (function () {
   var FLOOR = 0.9, MIN = 0.7, MAX = 1.15, cache = {};
-  function over(el) { return el.scrollHeight - el.clientHeight > 1; }
+  function over(el) { return el.scrollHeight - el.clientHeight > 1 || el.scrollWidth - el.clientWidth > 1; }
   function body(el) { return el.querySelector(".hbody"); }
   /* 반쪽 면보다 긴 표는 통째로는 어디에도 못 들어가 뒤 글이 모두 잘린다(2026-12-02 서장현 3면).
      머리줄을 붙인 세 줄짜리 표 여러 개로 나눠 줄 단위로 넘긴다. */
@@ -294,10 +294,33 @@ const FIT = `<script>
     var rows = [].slice.call(n.querySelectorAll("tr"));
     var head = rows[0] && rows[0].querySelector("th") ? rows.shift() : null;
     if (rows.length <= 3) return [n];
+    /* 조각마다 칸 폭을 다시 재면 표가 세 줄마다 들쭉날쭉해지고, 두 단에서는 한 칸이 글자 하나 폭으로 눌린다.
+       나누기 전 폭을 비율로 재어 모든 조각에 같이 박는다. */
+    var whole = n.getBoundingClientRect().width || 1;
+    var ws = [].slice.call((head || rows[0]).children).map(function (c) {
+      return c.getBoundingClientRect().width / whole * 100;
+    });
+    /* 두 단(폭 62mm 남짓)에서도 「02:52」가 한 줄에 서야 한다 — 첫 칸은 21% 밑으로 안 내려간다. */
+    if (ws.length === 2) { ws[0] = Math.max(21, Math.min(42, ws[0])); ws[1] = 100 - ws[0]; }
+    /* 세 칸 표(시각 · 실제 · 말하는 판본)는 굵은 「03:05~」까지 한 줄에 서야 한다. */
+    else if (ws.length === 3 && ws[0] < 18) { ws[2] -= 18 - ws[0]; ws[0] = 18; }
+    /* 「03:45~04:11」은 물결표에서만 줄이 바뀐다. */
+    rows.forEach(function (x) {
+      var c = x.children[0];
+      if (c) c.innerHTML = c.innerHTML.replace(/~(?=\\d)/g, "~<wbr>");
+    });
     var out = [];
     for (var r = 0; r < rows.length; r += 3) {
       var t = n.cloneNode(false);
       if (r > 0) t.classList.add("tcont");
+      t.style.tableLayout = "fixed";
+      var cg = document.createElement("colgroup");
+      ws.forEach(function (w) {
+        var col = document.createElement("col");
+        col.style.width = w.toFixed(2) + "%";
+        cg.appendChild(col);
+      });
+      t.appendChild(cg);
       if (head) t.appendChild(head.cloneNode(true));
       rows.slice(r, r + 3).forEach(function (x) { t.appendChild(x); });
       out.push(t);
@@ -337,10 +360,17 @@ const FIT = `<script>
       body(h).appendChild(x.node);
       if (!over(h)) continue;
       if (body(h).children.length > 1 && i + 1 < hs.length) {
+        /* 제목만 앞 쪽 끝에 남지 않게, 바로 앞의 제목도 함께 넘긴다. */
+        var heads = [], p = x.node.previousElementSibling;
+        while (p && /^H[2-4]$/.test(p.tagName) && p.previousElementSibling) {
+          heads.unshift(p);
+          p = p.previousElementSibling;
+        }
         i++;
         h = hs[i];
         h.setAttribute("data-cont", x.label + " — 이어서");
         h.classList.add("cont");
+        heads.forEach(function (n) { body(h).appendChild(n); });
         body(h).appendChild(x.node);
         if (!over(h)) continue;
       }
