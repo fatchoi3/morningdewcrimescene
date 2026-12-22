@@ -115,7 +115,7 @@ export function EventVN({ onDone }) {
       <div className={`aa-room-fig${speaking ? ' talking' : ''}`}><StandingFigure sid="PLAYER" person="수사관" height={520} fallbackSize={140} /></div>
       <DialogueBox ref={dlgRef} location={beat.loc} text={beat.text}
         onAdvance={() => { if (last) onDone(); else setI((n) => n + 1); }} onTyping={setSpeaking}
-        actions={[last ? { label: '▶ 전면 조사 시작', tone: 'key', onClick: onDone } : { label: '⏭ 건너뛰기', onClick: onDone }]}
+        actions={last ? [{ label: '▶ 전면 조사 시작', tone: 'key', onClick: onDone }] : i === 0 ? [] : [{ label: '⏭ 건너뛰기', onClick: onDone }]}
         hint={last ? '마지막 장' : `${i + 1}/${beats.length} · 탭하여 다음`} />
     </div>
   );
@@ -147,7 +147,7 @@ export function EventVN2({ onDone }) {
       {i > 0 && <div className={`aa-room-fig${speaking ? ' talking' : ''}`}><StandingFigure sid="PLAYER" person="수사관" height={520} fallbackSize={140} /></div>}
       <DialogueBox ref={dlgRef} location={beat.loc} text={beat.text}
         onAdvance={() => { if (last) onDone(); else setI((n) => n + 1); }} onTyping={setSpeaking}
-        actions={[last ? { label: '▶ 2차 심문 시작', tone: 'key', onClick: onDone } : { label: '⏭ 건너뛰기', onClick: onDone }]}
+        actions={last ? [{ label: '▶ 2차 심문 시작', tone: 'key', onClick: onDone }] : i === 0 ? [] : [{ label: '⏭ 건너뛰기', onClick: onDone }]}
         hint={last ? '마지막 장' : `${i + 1}/${beats.length} · 탭하여 다음`} />
     </div>
   );
@@ -216,7 +216,8 @@ export function EndingScreen({ result, collected = [], onNewCase }) {
           })}
           <h3 style={{ borderBottom: '1px solid var(--line)', paddingBottom: 6, marginTop: 24 }}>🕰 그날의 진실 — 시간 순</h3>
           <div className="s-timeline">
-            {TIMELINE.map(([t, d], i) => (
+            {/* 같은 단서가 여러 줄에 걸리면 얻는 곳은 처음 한 번만(23회차) */}
+            {(() => { const seenMiss = new Set(); return TIMELINE.map(([t, d], i) => (
               <div className="s-tl2-row" key={i}>
                 <div className="s-tl2-t">{t}</div>
                 <div className="s-tl2-d">
@@ -225,13 +226,14 @@ export function EndingScreen({ result, collected = [], onNewCase }) {
                   {(TIMELINE_CLUES[i] || []).length > 0 && (
                     <div className="s-tl2-ev">🔎 {TIMELINE_CLUES[i].map((c) => {
                       const got = collected.includes(c);
-                      const where = got ? '' : whereToGet(c);
+                      const where = got || seenMiss.has(c) ? '' : whereToGet(c);
+                      if (!got) seenMiss.add(c);
                       return <span key={c} className={got ? 'got' : 'miss'}>{soloContent.getClue?.(c)?.title || c}{got ? ' ✓' : ' · 놓침'}{where && <small className="s-tl2-where"> — {where}</small>}</span>;
                     })}</div>
                   )}
                 </div>
               </div>
-            ))}
+            )); })()}
           </div>
           <div style={{ background: '#0f0e0c', border: '1px solid var(--gold)', borderRadius: 12, padding: 18, marginTop: 22 }}>
             <div className="s-eye" style={{ color: 'var(--gold)' }}>사건의 본질</div>
