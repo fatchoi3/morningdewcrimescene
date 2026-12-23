@@ -97,7 +97,8 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
   const listRef = useRef(null);
   const [listMore, setListMore] = useState(false);
   const syncList = (el) => setListMore(!!el && el.scrollHeight - el.scrollTop - el.clientHeight > 12);
-  useEffect(() => { if (listOpen) syncList(listRef.current); });
+  // 감식 의뢰실 목록도 — 10번째가 설명 창에 가려 「다 했다」고 나갈 뻔했다(24회차 셋)
+  useEffect(() => { if (listOpen || location.kind === 'lab') syncList(listRef.current); });
   if (!location) return null;
   const isLab = location.kind === 'lab'; // 감식 의뢰실 — 감식원에게 대화형으로 의뢰
   const pannable = !isLab;
@@ -301,10 +302,10 @@ export function SceneView({ location, collectedSet, roomSuspect, lab, stage = 1,
         </div>
       )}
 
-      {listOpen && !isLab && listMore && <div className="aa-ask-more" aria-hidden="true">▼ 아래에 더 있어요 — 목록을 밀어 보세요</div>}
+      {(listOpen || isLab) && listMore && <div className="aa-ask-more" aria-hidden="true">▼ 아래에 더 있어요 — 목록을 밀어 보세요</div>}
 
       {isLab && (
-        <div className="aa-ask">
+        <div className="aa-ask" ref={listRef} onScroll={(e) => syncList(e.currentTarget)}>
           <div className="aa-ask-h">🧑‍🔬 감식원 — 어떤 걸 분석해 드릴까요?</div>
           {location.objects.map((code) => {
             const c = getClue(code); if (!c) return null;
